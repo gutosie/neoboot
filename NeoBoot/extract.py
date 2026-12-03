@@ -172,7 +172,7 @@ def NEOBootMainEx(source, target, CopyFiles, CopyKernel, TvList, LanWlan, Sterow
                 os.system('mv ' + getNeoLocation() + 'ImagesUpload/' + getBoxHostName() + '/kernel.bin ' + media_target + '/boot/' + getBoxHostName() + '.vmlinux.gz' + dev_null)
                 os.system('echo "Copied kernel.bin STB-MIPS Clarke-Tech & Xtrend"')
             #arm vuplus arms
-            elif getCPUtype() == "ARMv7" and getBoxHostName() == "vuultimo4k" or getBoxHostName() == "vusolo4k" or getBoxHostName() == "vuuno4k" or getBoxHostName() == "vuuno4kse" or getBoxHostName() == "vuduo4k" or getBoxHostName() == "vuduo4kse" or getBoxHostName() == "vuzero4k":
+            elif getCPUtype() == "ARMv7" and getBoxHostName() == "vuultimo4k" or getBoxHostName() == "vusolo4k" or getBoxHostName() == "vuuno4k" or getBoxHostName() == "vuuno4kse" or getBoxHostName() == "vuduo4k" or getBoxHostName() == "vuduo4kse" or getBoxHostName() == "vuzero4k" or getBoxHostName() == "vuduo4klite":
                 os.system('mv ' + getNeoLocation() + 'ImagesUpload/vuplus/' + getBoxVuModel() + '/kernel_auto.bin ' + media_target + '/boot/zImage.' + getBoxHostName() + '' + dev_null)
                 os.system('echo "Copied kernel.bin STB-ARM"')
 
@@ -1349,6 +1349,8 @@ def NEOBootExtract(source, target, ZipDelete, Nandsim):
                         os.chdir('duo4k')
                     if os.path.exists('' + getNeoLocation() + 'ImagesUpload/vuplus/duo4kse'):
                         os.chdir('duo4kse')
+                    if os.path.exists('' + getNeoLocation() + 'ImagesUpload/vuplus/duo4klite'):
+                        os.chdir('duo4klite')
                     if os.path.exists('' + getNeoLocation() + 'ImagesUpload/vuplus/zero4k'):
                         os.chdir('zero4k')
                     if os.path.exists('' + getNeoLocation() + 'ImagesUpload/vuplus/uno4kse'):
@@ -1574,6 +1576,10 @@ def NEOBootExtract(source, target, ZipDelete, Nandsim):
             os.system('echo "Please wait. System installation VuPlus Duo4kse."')
             cmd = 'chmod 777 ' + getNeoLocation() + 'ImagesUpload/vuplus/duo4kse/rootfs.tar.bz2; tar -jxf ' + getNeoLocation() + 'ImagesUpload/vuplus/duo4kse/rootfs.tar.bz2 -C ' + getNeoLocation() + 'ImageBoot/' + target + ' > /dev/null 2>&1'
             rc = os.system(cmd)
+        elif os.path.exists('' + getNeoLocation() + 'ImagesUpload/vuplus/duo4klite'):
+            os.system('echo "Please wait. System installation VuPlus Duo4klite."')
+            cmd = 'chmod 777 ' + getNeoLocation() + 'ImagesUpload/vuplus/duo4klite/rootfs.tar.bz2; tar -jxf ' + getNeoLocation() + 'ImagesUpload/vuplus/duo4klite/rootfs.tar.bz2 -C ' + getNeoLocation() + 'ImageBoot/' + target + ' > /dev/null 2>&1'
+            rc = os.system(cmd)            
         #________________________________
         elif os.path.exists('' + getNeoLocation() + 'ImagesUpload/sf4008'):
             os.system('echo "Please wait. System installation Octagon SF4008."')
