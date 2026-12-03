@@ -11,7 +11,8 @@ do
      fi
 done
 sleep 2
-#ls -la /dev/disk/by-partlabel/kernel
+#lokalizacja kernel:
+# ls -la /dev/disk/by-partlabel/kernel
 #blkid /dev/mmcblk0*
 
   
