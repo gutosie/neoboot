@@ -2328,14 +2328,14 @@ class BootFix(Screen):
                                 self.myClose(_('Successfully updated fix multiboot: boot into selected image after reboot.'))
                                 self.close()
                         elif not fileExists('/usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/bin/neoinitarmvuDuo4k'):
-                                self.myClose(_('Sorry, Neoboot can installed fix.'))
+                                self.myClose(_('Sorry, Neoboot can installed fix. File neoinitarmvuDuo4k was not found !'))
                                 self.close()                                                
                         #przenoszenie init boot 
                         else:
                                 self.myClose(_('Sorry, Neoboot can install the fix or upgrade only when booted from Flash ,as this receiver cannot instal it.'))
                                 self.close()             
         else:
-                                self.myClose(_('Sorry, Neoboot can install the fix or upgrade only when booted from Flash ,as this receiver cannot instal it.'))
+                                self.myClose(_('Neoboot can install the fix or upgrade only when booted from Flash ,as this receiver cannot instal it. Sorry !'))
                                 self.close() 
                                         
     def myClose(self, message):
