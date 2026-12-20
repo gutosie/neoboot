@@ -185,7 +185,7 @@ else
 	#/bin/mount /dev/sdb1 /media/usb > /dev/null 2>&1
 
 	#Fix multiboot: boot into selected image after reboot
-	if [ ! -e $NEODEVICE$IMAGEKATALOG ]; then
+	#if [ ! -e $NEODEVICE$IMAGEKATALOG ]; then
                 #echo "Error mounting, Return to image Flash..."
                 #sleep 2
                 #ln -sfn /sbin/init.sysvinit /sbin/init
