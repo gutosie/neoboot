@@ -183,17 +183,17 @@ else
 	fi
 	#/bin/mount /dev/sda1 /media/hdd > /dev/null 2>&1
 	#/bin/mount /dev/sdb1 /media/usb > /dev/null 2>&1
-	
-	if [ ! -e $NEODEVICE$IMAGEKATALOG ]; then
-                echo "Error mounting, Return to image Flash..."
-                sleep 2
-                ln -sfn /sbin/init.sysvinit /sbin/init
-                echo "Flash "  > $NEODEVICE$IMAGEKATALOG/.neonextboot 
-                echo "Reinstall kernel -Press number 3"  > $NEODEVICE$UPLOAD/.kernel/used_flash_kernel
-                echo " Sending all processes the TERM- KILL signal..."
-                reboot -f
-	fi
 
+	#Fix multiboot: boot into selected image after reboot
+	if [ ! -e $NEODEVICE$IMAGEKATALOG ]; then
+                #echo "Error mounting, Return to image Flash..."
+                #sleep 2
+                #ln -sfn /sbin/init.sysvinit /sbin/init
+                #echo "Flash "  > $NEODEVICE$IMAGEKATALOG/.neonextboot 
+                #echo "Reinstall kernel -Press number 3"  > $NEODEVICE$UPLOAD/.kernel/used_flash_kernel
+                #echo " Sending all processes the TERM- KILL signal..."
+                #reboot -f
+	#fi
 
 	TARGET=Flash
 	if [ -f `cat /usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/.location`$IMAGEKATALOG/.neonextboot ]; then
