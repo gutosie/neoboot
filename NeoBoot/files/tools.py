@@ -268,9 +268,14 @@ class MBTools(Screen):
         if "vu" + getBoxVuModel() == getBoxHostName() or getBoxHostName() == "et5x00" and getCPUtype() == "MIPS" and not fileExists('/.multinfo'):        
             res = (_('Boot Managers.'), png, 24)
             self.list.append(res)
-            self['list']. list = self.list                
-        
-        res = (_('NeoBoot Information'), png, 25)
+            self['list']. list = self.list
+                            
+        if  "vu" + getBoxVuModel() == getBoxHostName() and getBoxHostName() != "vuduo4k" and getCPUtype() != "MIPS" and not fileExists('/.multinfo'):        
+            res = (_('Boot fix '), png, 25)
+            self.list.append(res)
+            self['list']. list = self.list
+
+        res = (_('NeoBoot Information'), png, 26)
         self.list.append(res)
         self['list']. list = self.list
 
@@ -332,10 +337,12 @@ class MBTools(Screen):
         if self.sel == 23 and self.session.open(InitializationFormattingDisk):
             pass                                                  
         if self.sel == 24 and self.session.open(BootManagers):
-            pass                                                                      
-        if self.sel == 25 and self.session.open(MultiBootMyHelp):
             pass
-        if self.sel == 26 and self.session.open(neoDONATION):
+        if self.sel == 25 and self.session.open(BootFix):
+            pass                                                                                  
+        if self.sel == 26 and self.session.open(MultiBootMyHelp):
+            pass
+        if self.sel == 27 and self.session.open(neoDONATION):
             pass            
 #        if self.sel == 28and self.session.open(CheckInternet):
 #            pass
@@ -2298,6 +2305,44 @@ class DiskLabelSet(Screen):
         self.close()
 
 
+class BootFix(Screen):
+    __module__ = __name__
+
+    skin = """<screen name="BootFix" title="Set BootFix" position="center,center" size="700,300" >
+    <widget name="lab1" position="20,20" size="660,210" font="baslk;25" halign="center" valign="center" transparent="1"/>
+    <ePixmap position="210,250" size="34,34" pixmap="/usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/images/red.png" alphatest="blend" zPosition="1" />
+    <widget name="key_red" position="250,250" zPosition="2" size="280,40" font="baslk;30" halign="left" valign="center" backgroundColor="red" transparent="1" />
+    </screen>"""
+
+    def __init__(self, session):
+        Screen.__init__(self, session)
+        self['lab1'] = Label(_('Boot Fix '))
+        self['key_red'] = Label(_('press red to set...'))
+        self['actions'] = ActionMap(['WizardActions', 'ColorActions'], {'back': self.close,
+         'red': self.updatbootfix})
+
+    def updatbootfix(self):
+        if "vu" + getBoxVuModel() == getBoxHostName() and getBoxHostName() != "vuduo4k" and getCPUtype() != "MIPS" and not fileExists('/.multinfo'):
+                        if fileExists('/usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/bin/neoinitarmvuDuo4k'):
+                                os.system('cp -af /usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/bin/neoinitarmvuDuo4k /sbin/neoinitarmvu; sleep 2')
+                                self.myClose(_('Successfully updated fix multiboot: boot into selected image after reboot.'))
+                                self.close()
+                        elif not fileExists('/usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/bin/neoinitarmvuDuo4k'):
+                                self.myClose(_('Sorry, Neoboot can installed fix.'))
+                                self.close()                                                
+                        #przenoszenie init boot 
+                        else:
+                                self.myClose(_('Sorry, Neoboot can install the fix or upgrade only when booted from Flash ,as this receiver cannot instal it.'))
+                                self.close()             
+        else:
+                                self.myClose(_('Sorry, Neoboot can install the fix or upgrade only when booted from Flash ,as this receiver cannot instal it.'))
+                                self.close() 
+                                        
+    def myClose(self, message):
+            self.session.open(MessageBox, message, MessageBox.TYPE_INFO)
+            self.close()
+            
+            
 class MultiBootMyHelp(Screen):
     if isFHD():
         skin = """<screen name="MultiBootMyHelp" position="center,center" size="1920,1080" title="NeoBoot - Opis" flags="wfNoBorder">
