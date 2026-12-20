@@ -151,19 +151,20 @@ else
 	        fi     
 	fi
 	#/bin/mount /dev/sda1 /media/hdd > /dev/null 2>&1
-	#/bin/mount /dev/sdb1 /media/usb > /dev/null 2>&1    
-	if [ ! -e $NEODEVICE$IMAGEKATALOG ]; then
-                ln -sfn /sbin/init.sysvinit /sbin/init
-                echo "Flash "  > $NEODEVICE$IMAGEKATALOG/.neonextboot 
-                echo "Reinstall kernel -Press number 3"  > $NEODEVICE$UPLOAD/.kernel/used_flash_kernel
-                echo " Sending all processes the TERM- KILL signal..." 
-		        /bin/umount /media/usb > /dev/null 2>&1
-		        /bin/umount /media/hdd > /dev/null 2>&1
-		        echo -n "<<<END INIT INFO Rebooting...>>>"
-                echo " Sending all processes the TERM- KILL signal..." >> $neoLOG	
-                echo "Error mounting, Return to image Flash..."; echo "Error mounting, Return to image Flash..." >> $neoLOG				
-		        break;
-	fi
+	#/bin/mount /dev/sdb1 /media/usb > /dev/null 2>&1
+	
+	#if [ ! -e $NEODEVICE$IMAGEKATALOG ]; then                   # UWAGA - pod odhaszowaniu nie wraca do ustawionego image a wraca do flash
+                #ln -sfn /sbin/init.sysvinit /sbin/init
+                #echo "Flash "  > $NEODEVICE$IMAGEKATALOG/.neonextboot 
+                #echo "Reinstall kernel -Press number 3"  > $NEODEVICE$UPLOAD/.kernel/used_flash_kernel
+                #echo " Sending all processes the TERM- KILL signal..." 
+		        #/bin/umount /media/usb > /dev/null 2>&1
+		        #/bin/umount /media/hdd > /dev/null 2>&1
+		        #echo -n "<<<END INIT INFO Rebooting...>>>"
+                #echo " Sending all processes the TERM- KILL signal..." >> $neoLOG	
+                #echo "Error mounting, Return to image Flash..."; echo "Error mounting, Return to image Flash..." >> $neoLOG				
+		        #break;
+	#fi
 
 	TARGET=Flash
 	if [ -f `cat /usr/lib/enigma2/python/Plugins/Extensions/NeoBoot/.location`$IMAGEKATALOG/.neonextboot ]; then
