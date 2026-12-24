@@ -1170,7 +1170,7 @@ class NeoBootInstallation(Screen):
         writefile.close()
 
     def SetDiskLabel(self):
-        if fileExists('/usr/lib/python3'):
+        if fileExists('/usr/bin/python3'):
             self.session.open(MessageBox, _('Skip this step and install neoboot.\nThis option is available in the neoboot menu.'), type=MessageBox.TYPE_INFO) 
         #if fileExists('/usr/lib/python3.8') or fileExists('/usr/lib/python3.9') or fileExists('/tmp/.upneo') :
             #self.session.open(MessageBox, _('Skip this step and install neoboot.\nThis option is available in the neoboot menu.'), type=MessageBox.TYPE_INFO)
