@@ -1174,20 +1174,21 @@ class NeoBootInstallation(Screen):
             self.session.open(MessageBox, _('Skip this step and install neoboot.\nThis option is available in the neoboot menu.'), type=MessageBox.TYPE_INFO) 
         #if fileExists('/usr/lib/python3.8') or fileExists('/usr/lib/python3.9') or fileExists('/tmp/.upneo') :
             #self.session.open(MessageBox, _('Skip this step and install neoboot.\nThis option is available in the neoboot menu.'), type=MessageBox.TYPE_INFO)
-        if getCheckExtDisk() != 'vfat' and getCheckExtDisk() == 'ext3' or getCheckExtDisk() == 'ext4':
-            try:
-                if fileExists('/usr/lib/python2.7'):
-                    from Plugins.Extensions.NeoBoot.files.devices import SetDiskLabel
-                    self.session.open(SetDiskLabel)
-                else:
-                    from Plugins.Extensions.NeoBoot.files.tools import DiskLabelSet
-                    self.session.open(DiskLabelSet)
-            except Exception as e:
-                    loggscrash = time.localtime(time.time())
-                    LogCrashGS('%02d:%02d:%d %02d:%02d:%02d - %s\r\n' % (loggscrash.tm_mday, loggscrash.tm_mon, loggscrash.tm_year, loggscrash.tm_hour, loggscrash.tm_min, loggscrash.tm_sec, str(e)))
-                    self.CRASHlogNeo()
         else:
-            self.session.open(MessageBox, _('Disk the directory HDD or USB is not a ext2, ext3 or ext4.\nMake sure you select a valid partition type to install neoboot.'), type=MessageBox.TYPE_ERROR)                     
+            if getCheckExtDisk() != 'vfat' and getCheckExtDisk() == 'ext3' or getCheckExtDisk() == 'ext4':
+                try:
+                    if fileExists('/usr/lib/python2.7'):
+                        from Plugins.Extensions.NeoBoot.files.devices import SetDiskLabel
+                        self.session.open(SetDiskLabel)
+                    else:
+                        from Plugins.Extensions.NeoBoot.files.tools import DiskLabelSet
+                        self.session.open(DiskLabelSet)
+                except Exception as e:
+                        loggscrash = time.localtime(time.time())
+                        LogCrashGS('%02d:%02d:%d %02d:%02d:%02d - %s\r\n' % (loggscrash.tm_mday, loggscrash.tm_mon, loggscrash.tm_year, loggscrash.tm_hour, loggscrash.tm_min, loggscrash.tm_sec, str(e)))
+                        self.CRASHlogNeo()
+            else:
+                        self.session.open(MessageBox, _('Disk the directory HDD or USB is not a ext2, ext3 or ext4.\nMake sure you select a valid partition type to install neoboot.'), type=MessageBox.TYPE_ERROR)                     
 
     def Instrukcja(self):
             try:
