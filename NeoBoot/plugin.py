@@ -1776,6 +1776,9 @@ def checkimage():
 
 
 def main(session, **kwargs):
+    if fileExists('/usr/bin/python3') and not fileExists('/usr/bin/python'):
+                os.system('ln -s /usr/bin/python3 /usr/bin/python')
+            
     vip = checkimage()
     if vip == 1:
         if not fileExists('' + LinkNeoBoot + '/.location'):
